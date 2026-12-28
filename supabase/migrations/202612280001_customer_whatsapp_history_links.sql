@@ -27,11 +27,11 @@ alter table public.customers
 -- Normaliza números brasileiros já cadastrados quando possível.
 update public.customers
 set phone_e164 = case
-  when regexp_replace(coalesce(phone, ''), '\\D', '', 'g') like '55%' 
-       and length(regexp_replace(coalesce(phone, ''), '\\D', '', 'g')) in (12,13)
-    then '+' || regexp_replace(phone, '\\D', '', 'g')
-  when length(regexp_replace(coalesce(phone, ''), '\\D', '', 'g')) in (10,11)
-    then '+55' || regexp_replace(phone, '\\D', '', 'g')
+  when regexp_replace(coalesce(phone, ''), '\D', '', 'g') like '55%' 
+       and length(regexp_replace(coalesce(phone, ''), '\D', '', 'g')) in (12,13)
+    then '+' || regexp_replace(phone, '\D', '', 'g')
+  when length(regexp_replace(coalesce(phone, ''), '\D', '', 'g')) in (10,11)
+    then '+55' || regexp_replace(phone, '\D', '', 'g')
   else phone_e164
 end
 where phone_e164 is null and coalesce(phone, '') <> '';
